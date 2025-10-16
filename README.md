@@ -6,7 +6,7 @@ This exercise focuses on modifying a simple application that arranges desks for 
 ## Tasks
 
 You must do this task:
-- [ ] implement `calculateDeskLayout` in `calculateDeskLayout.ts` (REQUIRED)
+- [x] implement `calculateDeskLayout` in `calculateDeskLayout.ts` (REQUIRED)
 
 You must also do **exactly two** of the following tasks:
 - [ ] fix a bug in `TeamsPage.tsx` where editing the team name fails
@@ -63,3 +63,11 @@ If you would rather run this directly on your machine, you will need the followi
 Please create a Github repo that is shared with `NickiGraf`
 
 The first commit should be the original exercise code in this zip file without any modifications so we can use the commit history to see your changes.
+
+# Guillaume's Notes
+
+## Commit 'Implement calculateDeskLayout'
+
+ I think there is an issue between the requirements in calculateDeskLayout and the requirement in orderChecker. It look like if there is only one dog person, all the like person should be between the dog person and the avoid dog person, but when 2 persons have dog they should be intertwin with Like person. I decided to go with the requirement in calculateDeskLayout and intertwin the dog and like person. I did not fix the test.
+
+ I did not use AI at all for this commit.

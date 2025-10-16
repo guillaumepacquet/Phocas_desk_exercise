@@ -1,4 +1,4 @@
-import type { PeopleQuery } from './generated/graphql';
+import { DogStatus, type PeopleQuery } from './generated/graphql';
 
 type Person = PeopleQuery['people'][0];
 
@@ -27,6 +27,65 @@ type Person = PeopleQuery['people'][0];
  * This test suite may not be exhaustive for all edge cases.
  */
 export const calculateDeskLayout = (people: Person[]): Person[] => {
-  //TODO: implement the desk layout algorithm
-  return people;
+  if (!peopleHaveDogs(people)) {
+    //sort by team only
+    return sortByTeam(people);
+  }
+
+  const groupedPeople = groupByTeam(people);
+
+  const newLayout: Person[] = [];
+  let avoidFirst = true;
+  groupedPeople.forEach((team) => {
+    newLayout.push(...orderDesk(team, avoidFirst));
+    avoidFirst = !avoidFirst;
+  });
+
+  return newLayout;
+};
+
+const peopleHaveDogs = (people: Person[]): boolean => {
+  return people.some((person) => person.dogStatus === DogStatus.Have);
+};
+
+const sortByTeam = (people: Person[]): Person[] => {
+  return people.sort((a, b) => {
+    if (a.team?.id === undefined && b.team?.id === undefined) {
+      return 0;
+    }
+
+    if (a.team?.id === undefined) {
+      return 1;
+    }
+
+    if (b.team?.id === undefined) {
+      return -1;
+    }
+
+    return Number.parseInt(a.team.id) - Number.parseInt(b.team.id);
+  });
+};
+
+const groupByTeam = (people: Person[]): Map<string, Person[]> => {
+  return Map.groupBy(people, (item: Person) => {
+    return item.team?.id ?? '0';
+  });
+};
+
+const orderDesk = (people: Person[], avoidFirst = true): Person[] => {
+  const newLayout: Person[] = [];
+
+  newLayout.push(...people.filter((person) => person.dogStatus === DogStatus.Like));
+
+  // then intertwin people with dog and people that like dogs
+  const dogPeople = people.filter((person) => person.dogStatus === DogStatus.Have);
+  let index = 1;
+  for (const person of dogPeople) {
+    newLayout.splice(index, 0, person);
+    index += 2;
+  }
+
+  newLayout.unshift(...people.filter((person) => person.dogStatus === DogStatus.Avoid));
+
+  return avoidFirst ? newLayout : newLayout.reverse();
 };
