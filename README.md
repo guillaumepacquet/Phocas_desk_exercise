@@ -9,7 +9,7 @@ You must do this task:
 - [x] implement `calculateDeskLayout` in `calculateDeskLayout.ts` (REQUIRED)
 
 You must also do **exactly two** of the following tasks:
-- [ ] fix a bug in `TeamsPage.tsx` where editing the team name fails
+- [x] fix a bug in `TeamsPage.tsx` where editing the team name fails
 - [ ] implement a new feature on the Teams page that allows the removal of people from a team
 - [ ] implement delete on the Teams page
 - [ ] implement a visual representation of the Desk Layout instead of the current plain list (use rectangles for desks or similar)
@@ -75,3 +75,7 @@ The first commit should be the original exercise code in this zip file without a
  ## Commit 'Implement calculateDeskLayout with AI'
 
 I ask cursor to implement calculateDeskLayout, you can find my prompt in cursor_implement_calculatedesklayout_fu.md
+
+## Commit 'Fix team update'
+
+I use AI to find and analize what was the issue, passing the error returned from graphQL. Then I fixed it myself.
