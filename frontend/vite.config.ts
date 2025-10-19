@@ -7,17 +7,15 @@ export default ({ mode }: ConfigEnv) => {
   return defineConfig({
     test: {
       environment: 'happy-dom',
-      setupFiles: ["./setupTests.js"],
-       },
+      setupFiles: ['./setupTests.js'],
+    },
 
-       server: {
-
-        proxy: {
-          '/graphql': {
-            target: 'http://localhost:8000'
-          }
-        }
-       }
-       
+    server: {
+      proxy: {
+        '/graphql': {
+          target: 'http://localhost:8000',
+        },
+      },
+    },
   });
 };
