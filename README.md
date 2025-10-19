@@ -10,7 +10,7 @@ You must do this task:
 
 You must also do **exactly two** of the following tasks:
 - [x] fix a bug in `TeamsPage.tsx` where editing the team name fails
-- [ ] implement a new feature on the Teams page that allows the removal of people from a team
+- [x] implement a new feature on the Teams page that allows the removal of people from a team
 - [ ] implement delete on the Teams page
 - [ ] implement a visual representation of the Desk Layout instead of the current plain list (use rectangles for desks or similar)
 - [ ] add backend persistence to the Desk Layout so it is not recalculated per page load
@@ -79,3 +79,7 @@ I ask cursor to implement calculateDeskLayout, you can find my prompt in cursor_
 ## Commit 'Fix team update'
 
 I use AI to find and analize what was the issue, passing the error returned from graphQL. Then I fixed it myself.
+
+## Commit 'ability to remove team members'
+
+I also use AI to do this tasks.

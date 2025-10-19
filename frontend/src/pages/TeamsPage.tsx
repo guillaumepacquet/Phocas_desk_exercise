@@ -14,7 +14,7 @@ import {
   TextField,
 } from '@mui/material';
 import { useState } from 'react';
-import { PUT_TEAM, TEAM_QUERY } from '../queries/teams';
+import { PUT_TEAM, REMOVE_FROM_TEAM, TEAM_QUERY } from '../queries/teams';
 
 export default function TeamsPage() {
   const [newTeam, setNewTeam] = useState<string>('');
@@ -38,6 +38,28 @@ export default function TeamsPage() {
       });
     },
   });
+
+  const [removeFromTeam] = useMutation(REMOVE_FROM_TEAM, {
+    update(cache, { data }, { variables }) {
+      if (!data?.removeFromTeam || !variables?.userId) {
+        return;
+      }
+      let teams = cache.readQuery({ query: TEAM_QUERY })?.teams;
+      if (!teams) {
+        return;
+      }
+      // Remove the user from all teams in the cache
+      teams = teams.map((team) => ({
+        ...team,
+        members: team.members.filter((member) => member.id !== variables.userId),
+      }));
+      cache.writeQuery({
+        query: TEAM_QUERY,
+        data: { teams },
+      });
+    },
+  });
+
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error : {error.message}</p>;
 
@@ -49,6 +71,10 @@ export default function TeamsPage() {
   };
 
   const handleDeleteTeam = async (_teamId: string) => {};
+
+  const handleRemoveMember = async (_teamId: string, userId: string) => {
+    await removeFromTeam({ variables: { userId } });
+  };
 
   const handleEditTeamChange = (teamId: string, name: string) => {
     let teams = data?.teams;
@@ -96,7 +122,12 @@ export default function TeamsPage() {
                 <TableCell>
                   <Stack spacing={1} direction='row'>
                     {team.members.map((member) => (
-                      <Chip key={member.id} label={member.name} color='primary' />
+                      <Chip
+                        key={member.id}
+                        label={member.name}
+                        color='primary'
+                        onDelete={() => handleRemoveMember(team.id, member.id)}
+                      />
                     ))}
                   </Stack>
                 </TableCell>

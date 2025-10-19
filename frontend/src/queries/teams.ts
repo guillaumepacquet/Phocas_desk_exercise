@@ -25,3 +25,16 @@ export const PUT_TEAM = graphql(`
     }
   }
   `);
+
+export const REMOVE_FROM_TEAM = graphql(`
+  mutation removeFromTeam($userId: ID!) {
+    removeFromTeam(userId: $userId) {
+      id
+      name
+      team {
+        id
+        name
+      }
+    }
+  }
+  `);

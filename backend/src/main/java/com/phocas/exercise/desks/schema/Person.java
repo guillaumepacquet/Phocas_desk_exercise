@@ -98,6 +98,12 @@ public class Person extends Table {
 	}
 
 	@Mutation
+	public static Person removeFromTeam(ApiContext context, @Id String userId) {
+		var person = context.database().get(Person.class, userId);
+		return context.database().link(person, Team.class, null);
+	}
+
+	@Mutation
 	public static Person deletePerson(ApiContext context, @Id String id) {
 		var person = context.database().get(Person.class, id);
 		return context.database().delete(person, true);
